@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Netflix App 🎬</h1>
+
+<button onclick="peliculas()">LISTA DE PELÍCULAS</button>
+<button onclick="series()">LISTA DE SERIES</button>
+
+<ul id="lista"></ul>
+
+<h2>Agregar Película</h2>
+<input id="p_nombre" placeholder="Nombre">
+<input id="p_director" placeholder="Director">
+<input id="p_anio" placeholder="Año">
+<button onclick="addPelicula()">Agregar</button>
+
+<h2>Agregar Serie</h2>
+<input id="s_nombre" placeholder="Nombre">
+<input id="s_anio" placeholder="Año">
+<input id="s_temp" placeholder="Temporadas">
+<button onclick="addSerie()">Agregar</button>
+
+<script>
+async function peliculas() {
+    const res = await fetch('http://localhost:3000?tipo=peliculas');
+    const data = await res.json();
+    mostrar(data);
+}
+
+async function series() {
+    const res = await fetch('http://localhost:3000?tipo=series');
+    const data = await res.json();
+    mostrar(data);
+}
+
+function mostrar(data) {
+    const lista = document.getElementById('lista');
+    lista.innerHTML = '';
+    data.forEach(d => {
+        lista.innerHTML += `<li>${d}</li>`;
+    });
+}
+
+async function addPelicula() {
+    const nombre = document.getElementById('p_nombre').value;
+    const director = document.getElementById('p_director').value;
+    const anio = document.getElementById('p_anio').value;
+
+    await fetch('http://localhost:3000?tipo=peliculas', {
+        method: 'POST',
+        body: JSON.stringify({ nombre, director, anio })
+    });
+
+    peliculas();
+}
+
+async function addSerie() {
+    const nombre = document.getElementById('s_nombre').value;
+    const anio = document.getElementById('s_anio').value;
+    const temporadas = document.getElementById('s_temp').value;
+
+    await fetch('http://localhost:3000?tipo=series', {
+        method: 'POST',
+        body: JSON.stringify({ nombre, anio, temporadas })
+    });
+
+    series();
+}
+</script>
+
+</body>
+</html>
